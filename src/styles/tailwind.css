@@ -1,0 +1,180 @@
+/* src/styles/tailwind.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Global Background Colors */
+    --global-bg-1: #000000;
+    --global-bg-2: #000000;
+    --global-bg-3: #1e1e1e;
+    --global-bg-4: #a1f480;
+    --global-bg-5: #a1f48014;
+    --global-bg-6: #c4c4c4;
+    --global-bg-7: #e3e3e3;
+    --global-bg-8: #f1f1f1;
+    --global-bg-9: #fbfbfb;
+    --global-bg-10: #ffffff;
+
+    /* Global Text Colors */
+    --global-text-1: #1c1c1c;
+    --global-text-2: #373737;
+    --global-text-3: #434343;
+    --global-text-4: #6D7769;
+    --global-text-5: #a1f480;
+    --global-text-6: #cdcdcd;
+    --global-text-7: #e3e3e3;
+    --global-text-8: #f1f1f1;
+    --global-text-9: #fbfbfb;
+    --global-text-10: #ffffff;
+
+    --dot-green: var(--global-bg-4);      /* #A1F480 */
+    --dot-light: rgba(29,29,29,0.14);
+    --dot-dark: rgba(0,0,0,0.55);
+  }
+}
+
+@layer utilities {
+  /* Global Background */
+  .bg-global-1 {
+    background-color: var(--global-bg-1);
+  }
+  .bg-global-2 {
+    background-color: var(--global-bg-2);
+  }
+  .bg-global-3 {
+    background-color: var(--global-bg-3);
+  }
+  .bg-global-4 {
+    background-color: var(--global-bg-4);
+  }
+  .bg-global-5 {
+    background-color: var(--global-bg-5);
+  }
+  .bg-global-6 {
+    background-color: var(--global-bg-6);
+  }
+  .bg-global-7 {
+    background-color: var(--global-bg-7);
+  }
+  .bg-global-8 {
+    background-color: var(--global-bg-8);
+  }
+  .bg-global-9 {
+    background-color: var(--global-bg-9);
+  }
+  .bg-global-10 {
+    background-color: var(--global-bg-10);
+  }
+
+  /* Global Text */
+  .text-global-1 {
+    color: var(--global-text-1);
+  }
+  .text-global-2 {
+    color: var(--global-text-2);
+  }
+  .text-global-3 {
+    color: var(--global-text-3);
+  }
+  .text-global-4 {
+    color: var(--global-text-4);
+  }
+  .text-global-5 {
+    color: var(--global-text-5);
+  }
+  .text-global-6 {
+    color: var(--global-text-6);
+  }
+  .text-global-7 {
+    color: var(--global-text-7);
+  }
+  .text-global-8 {
+    color: var(--global-text-8);
+  }
+  .text-global-9 {
+    color: var(--global-text-9);
+  }
+  .text-global-10 {
+    color: var(--global-text-10);
+  }
+
+  /* Francois One utility */
+  .font-francois-one {
+    font-family: 'Francois One', 'DM Sans', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+  }
+
+  /* Marquee viewport tweaks for mobile */
+  @media (max-width: 640px) {
+    .marquee-viewport {
+      --mvw: 240px;              /* widen a bit on phones */
+      max-width: var(--mvw);
+      margin: 0 auto;
+      padding-left: 16px;
+      touch-action: pan-y;       /* allow vertical scroll, we handle horizontal drag */
+    }
+
+    /* Buttons sit slightly OUTSIDE the viewport and are easier to hit */
+    .marquee-btn { 
+      display: flex; 
+      width: 48px; 
+      height: 48px; 
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.15));
+    }
+    .marquee-btn-left  { left: -14px; top: 70%; }
+    .marquee-btn-right { right: -14px; top: 70%; }
+  }
+}
+
+/* --- Card ink reveal from top-center --- */
+.card-ink {
+  position: relative;
+  overflow: hidden; /* keep the ink inside the rounded card */
+}
+
+/* already have pointer-events:none; now also hide the ink while hovering */
+.card-ink:hover::before {
+  opacity: 0;
+  transition: opacity 150ms ease-out; /* snappy */
+}
+
+/* the "ink" that spreads in */
+.card-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* below content; content must be z>0 */
+  background: var(--ink-color, var(--dot-light, rgba(29,29,29,0.14)));
+  /* start as a tiny circle at top center */
+  clip-path: circle(0% at 50% 0%);
+  transition:
+    clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease-out;
+  will-change: clip-path, opacity;
+  pointer-events: none; /* <— important so hover works */
+}
+
+/* when active, expand to fully cover the card */
+.card-ink.ink-on::before {
+  /* 150% is a safe "enough" radius to fully cover */
+  clip-path: circle(150% at 50% 0%);
+}
+
+
+/* after expansion, we fade the ink out so hover colors work cleanly */
+.card-ink.ink-done::before {
+  opacity: 0;
+}
+
+/* we keep your existing blink */
+@keyframes blink-green {
+  0%   { background: var(--dot-light, rgba(29,29,29,0.14)); }
+  40%  { background: var(--dot-green, #A1F480); }
+  60%  { background: var(--dot-green, #A1F480); }
+  100% { background: var(--dot-light, rgba(29,29,29,0.14)); }
+}
+.card-blink-green {
+  animation: blink-green 0.9s ease-in-out both;
+}
